@@ -147,21 +147,21 @@ The HTML files are in [`docs/`](docs).
 
 ## 4. UML class diagrams
 
-Full diagrams:
+Main diagrams (they cover every class):
 
-- [Entity and logic packages](UML/full_entity_logic.png)
-- [GUI and main packages](UML/full_gui_main.png)
+- [Core: entity and logic packages](UML/core.png)
+- [Screens: gui and main packages](UML/screens.png)
 
-One diagram per package:
+Extra diagrams, one per package:
 
 ### entity
-![entity](UML/entity.png)
+![entity](UML/extra/entity.png)
 
 ### logic
-![logic](UML/logic.png)
+![logic](UML/extra/logic.png)
 
 ### gui
-![gui](UML/gui.png)
+![gui](UML/extra/gui.png)
 
 The PlantUML source files are in [`UML/source/`](UML/source).
 
