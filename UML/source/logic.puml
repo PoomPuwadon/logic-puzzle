@@ -1,0 +1,152 @@
+@startuml
+class logic.LevelMakeHere {
++ {static} ArrayList<Level> createLevels()
+- {static} Level createInverter()
+- {static} Level createNand()
+- {static} Level createOrFromNand()
+- {static} Level createXor()
+- {static} Level createHalfAdder()
+- {static} Level createXnor()
+- {static} Level createAlarm()
+- {static} Level createSelector()
+- {static} Level createMajority()
+}
+
+class logic.HintUtil {
++ {static} String[] findSolution(Level)
+- {static} String[] tryEveryGate(Level,int,BaseGate[],ArrayList<BaseGate>,String[])
+- {static} int countMatches(String[],BaseGate[])
++ {static} GateSlot giveHint(Level)
+- {static} boolean isSlotRight(GateSlot,String)
+- {static} BaseGate findGateForHint(Level,int,String[])
+}
+
+class logic.GameLogic {
+- {static} int MAX_LIVES
+- {static} int WRONG_PENALTY
+- {static} int HINT_COST
+- {static} int MAX_STARS
+- {static} GameLogic instance
+- ArrayList<Level> levels
+- boolean[] solved
+- int[] stars
+- int levelIndex
+- BaseGate selectedGate
+- int lives
+- Timer timer
+- GameState state
+- int testedRows
+- GamePane gamePane
++ {static} GameLogic getInstance()
++ void newGame()
++ void resetStars()
++ void openLevel(int)
++ void leaveLevel()
++ boolean isUnlocked(int)
++ int getNextUnsolvedLevel()
++ void enterLevel()
++ void changeLevel(int)
++ void resetBoard()
++ void selectGate(BaseGate)
++ void clickSlot(GateSlot)
++ void toggleInput(InputPin)
++ void useHint()
++ boolean canUseHint()
++ boolean isLocked()
+- void startTimer()
+- void runCountDownTimer(Timer)
+- void timeUp(Timer)
+- void loseLife()
++ void stopTimer()
++ void checkAnswer()
+- void showTestRow(int)
+~ void finishTest()
+- int calculateStars(Level)
+- void winGame()
++ int getTimeUsed()
+- void boardChanged()
+- void timerTicked()
+- void setStatus(String)
+- void showPopup(String,String)
+- void gameEnded()
+- void playSound(String)
++ Level getCurrentLevel()
++ Level getLevel(int)
++ int getLevelIndex()
++ int getLevelCount()
++ boolean isSolved(int)
++ boolean isCurrentSolved()
++ int getStars(int)
++ int getTotalStars()
++ int getMaxStars()
++ BaseGate getSelectedGate()
++ int getLives()
++ int getMaxLives()
++ Timer getTimer()
++ GameState getState()
++ boolean isTesting()
++ int getTestedRows()
++ void setGamePane(GamePane)
+}
+
+
+class logic.Timer {
+- int seconds
+- boolean isStop
++ void decrementTimer(int)
++ boolean isTimerEmpty()
++ int getSeconds()
++ boolean isStop()
++ void setStop(boolean)
++ String toString()
+}
+
+
+class logic.Level {
+- String name
+- String description
+- int timeLimit
+- int timeLeft
+- int[][] expected
+- ArrayList<InputPin> inputs
+- ArrayList<GateSlot> slots
+- ArrayList<GateSlot> outputs
+- ArrayList<String> outputNames
+- ArrayList<BaseGate> toolbox
++ InputPin addInput(String)
++ GateSlot addSlot(GateSlot)
++ void addOutput(String,GateSlot)
++ void addToToolbox(BaseGate)
++ boolean[] getInputRow(int)
++ void setInputRow(int)
++ boolean[] computeRow(int)
++ boolean isInUse(BaseGate)
++ ArrayList<BaseGate> getAvailableGates()
++ void reset()
++ void restart()
++ boolean isHintUsed()
++ boolean isRowCorrect(int)
++ boolean isAllCorrect()
++ boolean isAllFilled()
++ int getRowCount()
++ String getName()
++ String getDescription()
++ int getTimeLimit()
++ int getTimeLeft()
++ void setTimeLeft(int)
++ int[][] getExpected()
++ ArrayList<InputPin> getInputs()
++ ArrayList<GateSlot> getSlots()
++ ArrayList<GateSlot> getOutputs()
++ ArrayList<String> getOutputNames()
++ ArrayList<BaseGate> getToolbox()
+}
+
+
+enum logic.GameState {
++  PLAYING
++  TESTING
++  SOLVED
+}
+
+@enduml

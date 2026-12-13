@@ -1,0 +1,12 @@
+SOUNDS ARE FROM opengameart.org
+
+select, place, remove, toggle, tick  - "51 UI sound effects" by Kenney (www.kenney.nl)
+correct (level solved) - "Win sound effect" (Win sound.wav), cut to 2 s with a fade
+wrong                  - death.wav from "Oldschool win and die jump and run sounds"
+win (all 9 levels)     - round_end.wav from "Oldschool win and die jump and run sounds", turned down to 45% peak
+lose (game over)       - "Game Over" (game_over.wav), cut to 4 s with a fade and saved as 16-bit
+
+music (background)     - "Somewhere in the Elevator" by Peachtea @ You're Perfect Studio,
+                         https://opengameart.org/content/somewhere-in-the-elevator
+                         The page offers CC-BY 4.0 / CC-BY 3.0 / OGA-BY 3.0 / CC0; used here under CC0.
+                         Licence checked 2026-12-10. Converted from WAV to a 128 kbps MP3.

@@ -1,0 +1,83 @@
+@startuml
+interface entity.base.Evaluable {
+~ boolean evaluate()
+}
+
+class entity.gate.AndGate {
++ String getImagePath()
++ boolean compute(boolean[])
+}
+
+abstract class entity.base.BaseGate {
+- String name
+- int inputCount
++ {abstract}boolean compute(boolean[])
++ {abstract}String getImagePath()
++ String getName()
++ void setName(String)
++ int getInputCount()
++ void setInputCount(int)
++ String toString()
+}
+
+
+class entity.circuit.InputPin {
+- String name
+- boolean isOn
++ boolean evaluate()
++ void toggle()
++ boolean isOn()
++ void reset()
++ String getName()
++ void setName(String)
++ void setOn(boolean)
++ String toString()
+}
+
+
+class entity.gate.NotGate {
++ boolean computeBeforeInvert(boolean[])
++ String getImagePath()
++ boolean compute(boolean[])
+}
+
+class entity.gate.NandGate {
++ boolean computeBeforeInvert(boolean[])
++ boolean compute(boolean[])
+}
+
+class entity.gate.OrGate {
++ String getImagePath()
++ boolean compute(boolean[])
+}
+
+class entity.circuit.GateSlot {
+- Evaluable[] inputs
+- BaseGate gate
+- boolean isHinted
++ boolean evaluate()
++ void reset()
++ boolean isEmpty()
++ Evaluable[] getInputs()
++ BaseGate getGate()
++ void setGate(BaseGate)
++ boolean isHinted()
++ void setHinted(boolean)
+}
+
+
+interface entity.base.Inverting {
+~ boolean computeBeforeInvert(boolean[])
+}
+
+
+
+entity.base.BaseGate <|-- entity.gate.AndGate
+entity.base.Evaluable <|.. entity.circuit.InputPin
+entity.base.Inverting <|.. entity.gate.NotGate
+entity.base.BaseGate <|-- entity.gate.NotGate
+entity.base.Inverting <|.. entity.gate.NandGate
+entity.gate.AndGate <|-- entity.gate.NandGate
+entity.base.BaseGate <|-- entity.gate.OrGate
+entity.base.Evaluable <|.. entity.circuit.GateSlot
+@enduml

@@ -1,0 +1,148 @@
+@startuml
+class gui.GamePane {
+- ToolboxPane toolboxPane
+- CircuitPane circuitPane
+- ControlPane controlPane
+- HashMap<String,AudioClip> sounds
++ void update()
++ void updateTimer()
++ void setStatus(String)
++ void showPopup(String,String)
++ void endGame()
++ void playSound(String)
+}
+
+
+class gui.InputSwitch {
+- InputPin pin
+- String onURL
+- String offURL
+- void onClickHandler()
+}
+
+
+class gui.Theme {
++ {static} String BOARD
++ {static} String GRID_DOT
++ {static} String TEXT
++ {static} String MUTED
++ {static} String WIRE_OFF
++ {static} String WIRE_ON
++ {static} String OUTPUT_DOT
++ {static} String WANT
++ {static} String GOOD
++ {static} String BAD
++ {static} String HINT
++ {static} String GAME_STYLE
++ {static} String MENU_STYLE
++ {static} String BUTTON_STYLE
++ {static} String CHECK_BUTTON_STYLE
++ {static} String HINT_BUTTON_STYLE
++ {static} String LEVEL_BUTTON_STYLE
++ {static} String SELECTED_GATE_STYLE
+}
+
+class gui.BackgroundMusic {
+- {static} double VOLUME
+- {static} MediaPlayer player
+- {static} boolean isOn
++ {static} void start()
++ {static} void toggle()
++ {static} Button createButton()
+- {static} String getButtonText()
+}
+
+
+class gui.GateSymbol {
++ {static} int WIDTH
++ {static} int HEIGHT
+- String bodyURL
+- String bubbleURL
+- ImageView createImage(String,double,double,double,double)
+}
+
+
+class gui.LevelSelectPane {
+- {static} int COLUMNS
+- Button createLevelButton(int)
+- String getStarText(int)
+}
+
+
+class gui.SlotCell {
++ {static} int WIDTH
++ {static} int HEIGHT
+- GateSlot slot
+- void onClickHandler()
+}
+
+
+class gui.ControlPane {
+- Text levelText
+- Text descriptionText
+- Text timerText
+- HBox livesBox
+- String heartFullURL
+- String heartEmptyURL
+- GridPane truthTable
+- Text statusText
+- Button checkButton
+- Button resetButton
+- Button hintButton
+- Button prevButton
+- Button nextButton
+- Button menuButton
+- Button musicButton
+- void initializeButtons()
+- void menuButtonHandler()
++ void update()
+- void updateTimer()
+- void updateLives()
+- void updateTruthTable(Level)
+- Text createText(String,String)
+- Text createText(int,String)
++ void setStatus(String)
+}
+
+
+class gui.HomePane {
+}
+class gui.CircuitPane {
+- {static} int COLUMN_WIDTH
+- {static} int PANE_WIDTH
+- {static} int PANE_HEIGHT
+- {static} int GRID_SIZE
+- HashMap<Evaluable,Point2D> positions
+- Group grid
+- String ledOnURL
+- String ledOffURL
+- void initializeGrid()
++ void draw()
+- int getColumn(Evaluable)
+- double rowY(int,int)
+- void drawWire(Evaluable,double,double,double)
+- void drawJunction(Evaluable,double,double)
+- void placeAt(Node,Point2D)
+}
+
+
+class gui.ToolboxPane {
+- Text titleText
+- VBox gateButtons
+- Text helpText
++ void update()
+}
+
+
+
+
+javafx.scene.layout.HBox <|-- gui.GamePane
+javafx.scene.layout.Pane <|-- gui.InputSwitch
+javafx.scene.layout.Pane <|-- gui.GateSymbol
+javafx.scene.layout.VBox <|-- gui.LevelSelectPane
+javafx.scene.layout.StackPane <|-- gui.SlotCell
+javafx.scene.layout.VBox <|-- gui.ControlPane
+javafx.scene.layout.VBox <|-- gui.HomePane
+javafx.scene.layout.Pane <|-- gui.CircuitPane
+javafx.scene.layout.VBox <|-- gui.ToolboxPane
+@enduml
