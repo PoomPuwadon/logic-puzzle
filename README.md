@@ -2,6 +2,13 @@
 
 2110215 Programming Methodology I, final project (2026/1)
 
+Group: **fcJarnToeNo1MuengThai**
+
+| Name | Student ID |
+|---|---|
+| Phurinat Chaisen | 6830270021 |
+| Puwadon Thammavimutti | 6830275121 |
+
 A puzzle game made with Java and JavaFX. Each level is a circuit with empty boxes. You pick a gate (AND, OR, NOT, NAND) for each box so the circuit gives the wanted truth table.
 
 ![Home screen](images/home.png)
@@ -13,7 +20,7 @@ A puzzle game made with Java and JavaFX. Each level is a circuit with empty boxe
 | UML diagrams | [`UML/`](UML) |
 | Code documentation (JavaDoc) | https://poompuwadon.github.io/logic-puzzle/ |
 | Source code | [`src/`](src) |
-| Presentation video | VIDEO_LINK |
+| Presentation video | https://youtu.be/gcmCBeG3Ry4 |
 
 ---
 
