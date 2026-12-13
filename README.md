@@ -33,7 +33,7 @@ You need **Java 25** and the **JavaFX 25 SDK** (https://gluonhq.com/products/jav
 3. Run (change the path to where your JavaFX `lib` folder is):
 
 ```
-java --module-path "C:\path\to\javafx-sdk-25\lib" --add-modules javafx.controls,javafx.media -jar logic_gate_puzzle.jar
+java --module-path "C:\path\to\javafx-sdk-25\lib" --add-modules javafx.controls,javafx.media --enable-native-access=javafx.graphics,javafx.media -jar logic_gate_puzzle.jar
 ```
 
 From the source code instead: open this folder in IntelliJ, or run `gradlew run` (Windows: `gradlew.bat run`).
