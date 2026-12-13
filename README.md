@@ -20,6 +20,7 @@ A puzzle game made with Java and JavaFX. Each level is a circuit with empty boxe
 | UML diagrams | [`UML/`](UML) |
 | Code documentation (JavaDoc) | https://poompuwadon.github.io/logic-puzzle/ |
 | Source code | [`src/`](src) |
+| Level solutions (spoilers) | [`SOLUTIONS.md`](SOLUTIONS.md) |
 | Presentation video | https://youtu.be/gcmCBeG3Ry4 |
 
 ---
